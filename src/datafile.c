@@ -1045,6 +1045,7 @@ void ppldata_fromFuncs(ppl_context *c, dataTable **out, pplExpr **fnlist, int fn
     pplObjNum(colData+0,0,p,0);
     if  (!parametric)                colData[1] = *ordinateVar[0];
     if ((!parametric) && sampleGrid) colData[2] = *ordinateVar[1];
+    for (j=0; j<fnlist_len; j++) { pplObjNum(&colData[j+offset],0,0,0); colData[j+offset].refCount=1; }
     for (j=0; j<fnlist_len; j++)
      {
       long       file_linenumber=0; char *filename=buffer; // Dummy stuff needed for STACK_CLEAN
