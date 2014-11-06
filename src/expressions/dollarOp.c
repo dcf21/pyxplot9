@@ -133,11 +133,11 @@ void ppl_dollarOp_fetchColByNum(ppl_context *c, pplExpr *inExpr, int inExprCharP
    {
     char *s = c->dollarStat.columns_str[colNum-1];
     int j=-1;
-    if ( (!ppl_validFloat(s,&j)) || (j<1) || ((s[j]!='\0')&&(s[j]!=',')&&(s[j-1]>' ')) )
+    if ( (!ppl_validFloat(s,&j)) || (j<1) || ((s[j]!='\0')&&(s[j]!=',')&& ((s[j-1]>' ')||(s[j-1]<'\0')) ) )
      {
       char *str;
       int   j=0;
-      while ((s[j]>' ')&&(s[j]!=',')) j++;
+      while ( ((s[j]>' ')||(s[j]<'\0')) && (s[j]!=',') ) j++;
       str = (char *)malloc(j+1);
       if (str==NULL) return;
       strncpy(str, s, j);

@@ -495,8 +495,8 @@ void ppldata_RotateRawData(ppl_context *c, rawDataTable **in, dataTable *out, pp
           int caught=0, p=0;
           for ( ; (s[p]!='\0') ; p++)
            {
-            if      (s[p]<=' ') { hadspace[Ncols] = 1; }
-            else if (s[p]==',') { p++; while ((s[p]!='\0')&&(s[p]<=' ')) { p++; } caught=1; hadspace[Ncols] = hadcomma[Ncols] = 1; }
+            if      ((s[p]<=' ')&&(s[p]>='\0')) { hadspace[Ncols] = 1; }
+            else if (s[p]==',') { p++; while ((s[p]>'\0')&&(s[p]<=' ')) { p++; } caught=1; hadspace[Ncols] = hadcomma[Ncols] = 1; }
             else                { if (hadspace[Ncols] && !hadcomma[Ncols]) { caught=1; } hadspace[Ncols] = hadcomma[Ncols] = 0; }
             if (caught) break;
            }
@@ -742,7 +742,7 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
     file_linenumber++;
     ppl_strStrip(lineptr, linebuffer);
 
-    for (j=0; ((linebuffer[j]!='\0')&&(linebuffer[j]<=' ')); j++);
+    for (j=0; ((linebuffer[j]>'\0')&&(linebuffer[j]<=' ')); j++);
     if (linebuffer[j]=='\0') // We have a blank line
      {
       if (prev_blanklines>1) continue; // A very long gap in the datafile
@@ -767,17 +767,17 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
     // Ignore comment lines
     if (linebuffer[j]=='#')
      {
-      for (i=j+1; ((linebuffer[i]!='\0')&&(linebuffer[i]<=' ')); i++);
+      for (i=j+1; ((linebuffer[i]>'\0')&&(linebuffer[i]<=' ')); i++);
       if ((strncmp(linebuffer+i, "Columns:", 8)==0) && (usingRowCol == DATAFILE_COL)) // '# Columns:' means we have a list of column headings
        {
         i+=8;
         if (DEBUG) { sprintf(c->errcontext.tempErrStr,"Reading column headings as specified on line %ld of datafile",file_linenumber); ppl_log(&c->errcontext,NULL); }
-        while ((linebuffer[i]!='\0')&&(linebuffer[i]<=' ')) i++;
+        while ((linebuffer[i]>'\0')&&(linebuffer[i]<=' ')) i++;
         itemsOnLine = 0; hadwhitespace = 1;
         for (j=i; linebuffer[j]!='\0'; j++)
          {
-          if (linebuffer[j]<=' ') { hadwhitespace = 1; }
-          else if (hadwhitespace) { itemsOnLine++; hadwhitespace = 0; }
+          if ((linebuffer[j]<=' ')&&(linebuffer[j]>='\0')) { hadwhitespace = 1; }
+          else if (hadwhitespace)                          { itemsOnLine++; hadwhitespace = 0; }
          }
         cptr            = (char  *)ppl_memAlloc_incontext(j-i+1                     , contextRough); strcpy(cptr, linebuffer+i);
         columnHeadings  = (char **)ppl_memAlloc_incontext(itemsOnLine*sizeof(char *), contextRough);
@@ -786,8 +786,8 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
         itemsOnLine = 0; hadwhitespace = 1;
         for (j=0; cptr[j]!='\0'; j++)
          {
-          if      (cptr[j]<=' ')  { cptr[j]='\0'; hadwhitespace = 1; }
-          else if (hadwhitespace) { columnHeadings[itemsOnLine] = cptr+j; itemsOnLine++; hadwhitespace = 0; }
+          if ((cptr[j]<=' ')&&(cptr[j]>='\0')) { cptr[j]='\0'; hadwhitespace = 1; }
+          else if (hadwhitespace)              { columnHeadings[itemsOnLine] = cptr+j; itemsOnLine++; hadwhitespace = 0; }
          }
         if (DEBUG)
          {
@@ -799,12 +799,12 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
        {
         i+=5;
         if (DEBUG) { sprintf(c->errcontext.tempErrStr,"Reading row headings as specified on line %ld of datafile",file_linenumber); ppl_log(&c->errcontext,NULL); }
-        while ((linebuffer[i]!='\0')&&(linebuffer[i]<=' ')) i++;
+        while ((linebuffer[i]>'\0')&&(linebuffer[i]<=' ')) i++;
         itemsOnLine = 0; hadwhitespace = 1;
         for (j=i; linebuffer[j]!='\0'; j++)
          {
-          if (linebuffer[j]<=' ') { hadwhitespace = 1; }
-          else if (hadwhitespace) { itemsOnLine++; hadwhitespace = 0; }
+          if ((linebuffer[j]<=' ')&&(linebuffer[j]>='\0')) { hadwhitespace = 1; }
+          else if (hadwhitespace)                          { itemsOnLine++; hadwhitespace = 0; }
          }
         cptr            = (char  *)ppl_memAlloc_incontext(j-i+1                     , contextRough); strcpy(cptr, linebuffer+i);
         rowHeadings     = (char **)ppl_memAlloc_incontext(itemsOnLine*sizeof(char *), contextRough);
@@ -813,8 +813,8 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
         itemsOnLine = 0; hadwhitespace = 1;
         for (j=0; cptr[j]!='\0'; j++)
          {
-          if      (cptr[j]<=' ')  { cptr[j]='\0'; hadwhitespace = 1; }
-          else if (hadwhitespace) { rowHeadings[itemsOnLine] = cptr+j; itemsOnLine++; hadwhitespace = 0; }
+          if ((cptr[j]<=' ')&&(cptr[j]>='\0')) { cptr[j]='\0'; hadwhitespace = 1; }
+          else if (hadwhitespace)              { rowHeadings[itemsOnLine] = cptr+j; itemsOnLine++; hadwhitespace = 0; }
          }
         if (DEBUG)
          {
@@ -826,12 +826,12 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
        {
         i+=12;
         if (DEBUG) { sprintf(c->errcontext.tempErrStr,"Reading column units as specified on line %ld of datafile",file_linenumber); ppl_log(&c->errcontext,NULL); }
-        while ((linebuffer[i]!='\0')&&(linebuffer[i]<=' ')) i++;
+        while ((linebuffer[i]>'\0')&&(linebuffer[i]<=' ')) i++;
         itemsOnLine = 0; hadwhitespace = 1;
         for (j=i; linebuffer[j]!='\0'; j++)
          {
-          if (linebuffer[j]<=' ') { hadwhitespace = 1; }
-          else if (hadwhitespace) { itemsOnLine++; hadwhitespace = 0; }
+          if ((linebuffer[j]<=' ')&&(linebuffer[j]>='\0')) { hadwhitespace = 1; }
+          else if (hadwhitespace)                          { itemsOnLine++; hadwhitespace = 0; }
          }
         cptr         = (char   *)ppl_memAlloc_incontext(j-i+2                     , contextRough); strncpy(cptr, linebuffer+i, j-i+2);
         columnUnits  = (pplObj *)ppl_memAlloc_incontext(itemsOnLine*sizeof(pplObj), contextRough);
@@ -840,7 +840,7 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
         itemsOnLine = 0; hadwhitespace = 1;
         for (k=0; cptr[k]!='\0'; k++)
          {
-          if (cptr[k]<=' ') { continue; }
+          if ((cptr[j]<=' ')&&(cptr[j]>='\0')) { continue; }
           else
            {
             for (l=0; cptr[k+l]>' '; l++);
@@ -866,12 +866,12 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
        {
         i+=9;
         if (DEBUG) { sprintf(c->errcontext.tempErrStr,"Reading row units as specified on line %ld of datafile",file_linenumber); ppl_log(&c->errcontext,NULL); }
-        while ((linebuffer[i]!='\0')&&(linebuffer[i]<=' ')) i++;
+        while ((linebuffer[i]>='\0')&&(linebuffer[i]<=' ')) i++;
         itemsOnLine = 0; hadwhitespace = 1;
         for (j=i; linebuffer[j]!='\0'; j++)
          {
-          if (linebuffer[j]<=' ') { hadwhitespace = 1; }
-          else if (hadwhitespace) { itemsOnLine++; hadwhitespace = 0; }
+          if ((linebuffer[j]<=' ')&&(linebuffer[j]>='\0')) { hadwhitespace = 1; }
+          else if (hadwhitespace)                          { itemsOnLine++; hadwhitespace = 0; }
          }
         cptr         = (char   *)ppl_memAlloc_incontext(j-i+2                     , contextRough); strncpy(cptr, linebuffer+i, j-i+2);
         rowUnits     = (pplObj *)ppl_memAlloc_incontext(itemsOnLine*sizeof(pplObj), contextRough);
@@ -880,7 +880,7 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
         itemsOnLine = 0; hadwhitespace = 1;
         for (k=0; cptr[k]!='\0'; k++)
          {
-          if (cptr[k]<=' ') { continue; }
+          if ((cptr[j]<=' ')&&(cptr[j]>='\0')) { continue; }
           else
            {
             for (l=0; cptr[k+l]>' '; l++);
@@ -930,8 +930,8 @@ void ppldata_fromFile(ppl_context *c, dataTable **out, char *filename, int wildc
       itemsOnLine = 0; hadwhitespace = 1; hadcomma = 0;
       for (i=0; linebuffer[i]!='\0'; i++)
        {
-        if      (linebuffer[i]<=' ') { hadwhitespace = 1; }
-        else if (linebuffer[i]==',') { int j; for (j=i+1;((linebuffer[j]<=' ')&&(linebuffer[j]!='\0'));j++); colData[itemsOnLine++]=linebuffer+j; hadwhitespace = hadcomma = 1; }
+        if      ((linebuffer[j]>='\0')&&(linebuffer[i]<=' ')) { hadwhitespace = 1; }
+        else if (linebuffer[i]==',') { int j; for (j=i+1;((linebuffer[j]<=' ')&&(linebuffer[j]>'\0'));j++); colData[itemsOnLine++]=linebuffer+j; hadwhitespace = hadcomma = 1; }
         else                         { if (hadwhitespace && !hadcomma) { colData[itemsOnLine++]=linebuffer+i; } hadwhitespace = hadcomma = 0; }
         if (itemsOnLine==MAX_DATACOLS) break; // Don't allow ColumnData array to overflow
        }
