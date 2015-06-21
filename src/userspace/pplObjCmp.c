@@ -46,7 +46,8 @@ void pplcol_RGBtoHSB(double ri, double gi, double bi, double *ho, double *so, do
   *so = C/M;
   *bo = M;
   if (!gsl_finite(*so)) *so=0;
-  if (*ho<0) *ho=0; if (*ho>1) *ho=1;
+  while (*ho<0) *ho+=1;
+  while (*ho>1) *ho-=1;
   if (*so<0) *so=0; if (*so>1) *so=1;
   if (*bo<0) *bo=0; if (*bo>1) *bo=1;
  }
