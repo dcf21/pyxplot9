@@ -3,7 +3,7 @@
 # The code in this file is part of Pyxplot
 # <http://www.pyxplot.org.uk>
 #
-# Copyright (C) 2006-2013 Dominic Ford <coders@pyxplot.org.uk>
+# Copyright (C) 2006-2027 Dominic Ford <coders@pyxplot.org.uk>
 #               2008-2013 Ross Church
 #
 # $Id$
@@ -38,8 +38,8 @@ CWD=$(shell pwd)
 
 VERSION_MAJ = 0
 VERSION_MIN = 9
-VERSION_REV = 3
-DATE    = xx/xx/xxxx
+VERSION_REV = 4
+DATE    = 01/01/2027
 
 COMPILE = $(CC) -std=gnu99 -Wall -g `pkg-config --cflags libxml-2.0` `gsl-config --cflags` -c -I $(CWD)/src
 LIBS    = $(LINK_FFTW) `pkg-config --libs libxml-2.0` `gsl-config --libs` $(LINK_READLINE) -lz -lpng $(LINK_KPATHSEA) -lm

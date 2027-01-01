@@ -1,3 +1,23 @@
+2027 Jan  1: Pyxplot 0.9.4
+   - Version 0.9.4 is a maintenance release. The changes are:
+     - Pyxplot is now distributed under version 3 of the GNU General Public
+       License.
+     - Data files containing UTF-8 characters are now read correctly.
+     - Slices of matrices were taken along the wrong axis.
+     - Colors with hues outside the range 0 to 1 were converted incorrectly.
+     - Errors in the expressions used in parametric plots could make Pyxplot
+       crash.
+     - The maximum number of items in a using list has been increased to 64.
+     - The PostScript files which Pyxplot produces now record the name of
+       the script which made them, and use the date in the environment
+       variable SOURCE_DATE_EPOCH, if it is set.
+     - Pyxplot can now be built with Python 3, and with recent versions of
+       gcc and libxml2.
+
+2012 Dec 15: Pyxplot 0.9.3
+   - Version 0.9.3 fixes two bugs, which affected the set unit command and
+     graphs with linked axes.
+
 2012 Sep 19: Pyxplot 0.9.2
    - Version 0.9.2 corrects a large number of minor bugs.
 
